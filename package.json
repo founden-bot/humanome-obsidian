@@ -1,6 +1,6 @@
 {
   "name": "humanome-obsidian",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "See the bones, muscles, nerves and vessels a note names on a 3D body beside it.",
   "private": true,
   "type": "module",

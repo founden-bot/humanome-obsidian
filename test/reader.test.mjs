@@ -56,3 +56,11 @@ test("a round needs four, and is an address of ours", () => {
   assert.equal(round.n, 4);
   assert.match(round.url, /^https:\/\/humanome\.co\/\?quiz=list&l=[\w-]{16}&utm_source=obsidian/);
 });
+test("what Obsidian's directory asks of the manifest: an id of letters and hyphens, a version it can find", () => {
+  const [manifest, versions, own] = ["manifest.json", "versions.json", "package.json"].map((file) => JSON.parse(readFileSync(file, "utf8")));
+  assert.match(manifest.id, /^[a-z]+(-[a-z]+)*$/);
+  assert.ok(!/plugin$|obsidian/.test(manifest.id));
+  assert.ok(manifest.description.length <= 200 && manifest.description.endsWith("."));
+  assert.equal(versions[manifest.version], manifest.minAppVersion);
+  assert.equal(own.version, manifest.version);
+});

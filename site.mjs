@@ -2,7 +2,7 @@
 /**
  * What humanome.co's page about the plugin shows, written by the plugin itself (run after npm run build): the sample note with the names the
  * plugin's own reader finds in it, and the three files as one zip for those who add it by hand.
- *   node site.mjs   -> apps/app/src/data/obsidian-plugin.json, apps/app/public/obsidian/humanome-3d-anatomy.zip
+ *   node site.mjs   -> apps/app/src/data/obsidian-plugin.json, apps/app/public/obsidian/humanome-anatomy.zip
  * And what the site's quiz maker reads pasted notes with (src/lib/atlas/quiz-list.ts, readPasted): this reader, and the names in English and Latin.
  *                   -> apps/app/src/lib/atlas/note-reader.ts, apps/app/public/notes/names.json
  */
@@ -10,7 +10,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { build } from "esbuild";
 
-const APP = "../../apps/app", ZIP = `${APP}/public/obsidian/humanome-3d-anatomy.zip`;
+const APP = "../../apps/app", ZIP = `${APP}/public/obsidian/humanome-anatomy.zip`;
 const { outputFiles } = await build({ stdin: { contents: 'export * from "./src/reader"; export * from "./src/round";', resolveDir: ".", loader: "ts" }, bundle: true, format: "esm", write: false, target: "es2022" });
 const { Reader, roundOf } = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString("base64")}`);
 const NOTE = [

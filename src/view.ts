@@ -2,7 +2,7 @@ import { ItemView, type WorkspaceLeaf } from "obsidian";
 import { Body, type Shown } from "./body";
 import type Humanome from "./main";
 
-export const VIEW_TYPE = "humanome-3d-anatomy";
+export const VIEW_TYPE = "humanome-anatomy";
 
 /** The body beside the notes. */
 export class BodyView extends ItemView {

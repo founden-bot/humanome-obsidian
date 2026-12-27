@@ -26,7 +26,7 @@ It knows 1,160 bones, muscles, nerves, vessels, organs and places on bones, and 
 1. Open **Settings** > **Community plugins** in Obsidian and turn off **Restricted mode** if it is on.
 2. Click **Browse**, search for **3D Anatomy**, then **Install** and **Enable**.
 
-By hand: download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/founden-bot/humanome-obsidian/releases/latest) into `<your vault>/.obsidian/plugins/humanome-3d-anatomy/`, reload Obsidian and enable the plugin.
+By hand: download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/founden-bot/humanome-obsidian/releases/latest) into `<your vault>/.obsidian/plugins/humanome-anatomy/`, reload Obsidian and enable the plugin.
 
 ## Usage
 

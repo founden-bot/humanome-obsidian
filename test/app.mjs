@@ -5,12 +5,12 @@
  */
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { chromium } from "playwright-core";
 
-const ID = "humanome-3d-anatomy", stub = process.env.PANEL === "stub";
+const ID = JSON.parse(readFileSync("manifest.json", "utf8")).id, stub = process.env.PANEL === "stub";
 const app = resolve(process.argv[2]);
 const root = mkdtempSync(join(tmpdir(), "vault-")), vault = join(root, "Anatomy"), home = join(root, "home"), plugin = join(vault, ".obsidian/plugins", ID);
 for (const folder of [plugin, home, "shots", join(vault, "Lower limb")]) mkdirSync(folder, { recursive: true });
