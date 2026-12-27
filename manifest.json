@@ -1,0 +1,10 @@
+{
+  "id": "humanome-3d-anatomy",
+  "name": "3D Anatomy",
+  "version": "1.0.0",
+  "minAppVersion": "1.13.0",
+  "description": "See the bones, muscles, nerves, vessels and organs a note names on a 3D human body beside it, and quiz yourself on them. For anatomy, medical and nursing students.",
+  "author": "Humanome",
+  "authorUrl": "https://humanome.co",
+  "isDesktopOnly": false
+}
