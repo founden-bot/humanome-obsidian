@@ -27,6 +27,11 @@ test("a letter with its full stop is the kind of thing: after the name in Englis
   assert.equal(text.slice(one.from, one.to), "ulnar n.");
   assert.deepEqual(names("Group a. Bring a pen. Vitamin a."), []);
 });
+test("the names of a 3D block count, and other code before and after it does not", () => {
+  const note = "Femur\n```js\nconst tibia = 1;\n```\nText\n```3d-anatomy\nnephron loop\nglomerulus\n```\nText\n```\nfibula\n```\n";
+  assert.deepEqual(names(ownWords(note)), ["Femur", "Nephron loop (loop of Henle)", "Glomerulus"]);
+  assert.equal(ownWords(note).length, note.length);
+});
 test("properties, code, comments and addresses are not the note's words", () => {
   assert.deepEqual(names("---\ntags: [femur]\n---\n```\ntibia\n```\n%% fibula %%\nhttps://example.com/patella `ulna`\nThe scaphoid bone"), ["Scaphoid bone"]);
 });

@@ -24,7 +24,7 @@ export function ownWords(markdown: string): string {
   const blank = (s: string) => s.replace(/[^\n]/g, " ");
   return markdown
     .replace(/^---\n[\s\S]*?\n---(?=\n|$)/, blank)
-    .replace(/^(```|~~~)[\s\S]*?^\1[^\n]*$/gm, blank)
+    .replace(/^(```|~~~)[\s\S]*?^\1[^\n]*$/gm, (block) => (/^...\s*3d-anatomy\b/.test(block) ? block.replace(/^.*|.*$/g, blank) : blank(block)))
     .replace(/%%[\s\S]*?%%|<!--[\s\S]*?-->/g, blank)
     .replace(/`[^`\n]*`|https?:\/\/[^\s)>\]]+|<[^>\n]+>/g, blank)
     // A link shows its text, not where it goes.

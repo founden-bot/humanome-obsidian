@@ -89,6 +89,8 @@ try {
   step("the body goes along with the cursor");
   if (!stub) await page.waitForTimeout(9000);
   await page.screenshot({ path: "shots/note.png" });
+  const edge = await page.evaluate(() => ({ body: document.querySelector(".humanome-frame").getBoundingClientRect().bottom, bar: document.querySelector(".status-bar")?.getBoundingClientRect().top ?? innerHeight }));
+  assert.ok(edge.body <= edge.bar, `Obsidian's status bar covers the panel: ${JSON.stringify(edge)}`);
 
   await page.keyboard.press("End");
   await page.keyboard.type(" like the trapezius");
@@ -123,7 +125,8 @@ try {
   await page.evaluate(() => window.app.changeTheme?.("moonstone"));
   await open("Placed");
   await until("the body in the note", () => body().length === 2);
-  await until("its first structure", async () => (await Promise.all([title(0), title(1)].map((t) => t.catch(() => "")))).some((t) => /nephron loop/i.test(t ?? "")), 30);
+  // The block's names are names of the note, so the panel beside it shows them too.
+  await until("its first structure, in the note and beside it", async () => (await Promise.all([title(0), title(1)])).every((t) => /nephron loop/i.test(t ?? "")), 30);
   if (!stub) await page.waitForTimeout(4000);
   await page.screenshot({ path: "shots/placed.png" });
   step("a block places a structure in the note");
