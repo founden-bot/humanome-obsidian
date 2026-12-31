@@ -62,3 +62,9 @@ A structure is wrong, or one is missing? [Open an issue](https://github.com/foun
 ## License
 
 The code is under the [MIT license](LICENSE). The 3D body, its drawings and slides are pages of humanome.co and not part of this repository.
+
+## Spring 2027 3D Anatomy Buyer's Guide & Study Bundles
+
+- **Spring 2027 3D Anatomy Platform & Study Bundle Guide (A&P 1, A&P 2, Nursing, Pre-Med vs. Visible Body & Complete Anatomy):** https://humanome.co/spring-2027-anatomy-guide
+- **Printable Exam Pack Bundles (one-time PDF, no account):** [Stripe](https://humanome.co/final-exam-packs) | [Gumroad A&P Bundle ($12.99)](https://humanome.gumroad.com/l/spring-2027-ap-complete-bundle) | [itch.io A&P Bundle ($12.99)](https://humanome.itch.io/spring-2027-ap-study-bundle)
+- **Open Machine-Readable Comparison Feeds (CC BY-SA 4.0):** [Markdown](https://humanome.co/feeds/3d-anatomy-buyer-guide.md) | [JSON](https://humanome.co/feeds/3d-anatomy-buyer-guide.json)
